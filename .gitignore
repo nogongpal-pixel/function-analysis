@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+build/
+paper/*.aux
+paper/*.out
+paper/*.log
+paper/*.toc
+paper/research.pdf
+.DS_Store

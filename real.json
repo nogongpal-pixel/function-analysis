@@ -1,0 +1,40 @@
+{
+  "model_id": "GPT-6 (exact ID unavailable)",
+  "claim_id": "real",
+  "mathematics": {
+    "assertion_tested": "Enclose simple real zeros by opposite signs, F values at the first two zeros and the scaling constant c.",
+    "coefficient_domain": "Real Arb balls, 4m+280 bits for real roots; 310 bits for constant c",
+    "conventions": "F(z)=sum n^(-n) z^n, n starts at 1. k starts at 1 on positive imaginary side. Derivative order m starts at 1.",
+    "inputs": [
+      "m=1..100,125,150,175,200,250,300,400,500,750,1000; M=6m+200, absolute radius 1e-25"
+    ],
+    "bounds": {
+      "range": "m=1..100,125,150,175,200,250,300,400,500,750,1000; M=6m+200, absolute radius 1e-25"
+    },
+    "non_claims": [
+      "Uniqueness and limits are analytical claims."
+    ]
+  },
+  "software": [
+    {
+      "name": "Python",
+      "version": "3.12.14"
+    },
+    {
+      "name": "python-flint",
+      "version": "0.9.0"
+    },
+    {
+      "name": "FLINT",
+      "version": "3.6.0"
+    }
+  ],
+  "execution_artifacts": [
+    "real.py"
+  ],
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  }
+}

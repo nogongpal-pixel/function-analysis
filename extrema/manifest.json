@@ -1,0 +1,120 @@
+{
+  "schema_version": 2,
+  "claim_id": "real",
+  "repository": {
+    "commit": "unavailable",
+    "dirty": true
+  },
+  "command": [
+    "python",
+    "real.py",
+    "extrema/real.csv"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "runner-python",
+        "version": "3.12.14"
+      },
+      {
+        "name": "Python",
+        "version": "3.12.14"
+      },
+      {
+        "name": "python-flint",
+        "version": "0.9.0"
+      },
+      {
+        "name": "FLINT",
+        "version": "3.6.0"
+      }
+    ],
+    "hardware": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "mathematics": {
+    "assertion_tested": "Enclose simple real zeros by opposite signs, F values at the first two zeros and the scaling constant c.",
+    "coefficient_domain": "Real Arb balls, 4m+280 bits for real roots; 310 bits for constant c",
+    "conventions": "F(z)=sum n^(-n) z^n, n starts at 1. k starts at 1 on positive imaginary side. Derivative order m starts at 1.",
+    "inputs": [
+      "m=1..100,125,150,175,200,250,300,400,500,750,1000; M=6m+200, absolute radius 1e-25"
+    ],
+    "bounds": {
+      "range": "m=1..100,125,150,175,200,250,300,400,500,750,1000; M=6m+200, absolute radius 1e-25"
+    },
+    "non_claims": [
+      "Uniqueness and limits are analytical claims."
+    ]
+  },
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  },
+  "run": {
+    "started_at": "2026-12-28T16:14:51.581621+00:00",
+    "runtime_seconds": 1.074298,
+    "exit_status": 0,
+    "status": "completed",
+    "timeout_seconds": 3200.0,
+    "max_output_bytes": 4194304,
+    "resource_limits": {
+      "memory_bytes": null,
+      "cpu_seconds": null,
+      "max_cores": null,
+      "max_threads": 1
+    },
+    "missing_results": [],
+    "invalid_results": []
+  },
+  "execution_artifacts": [
+    "real.py"
+  ],
+  "input_artifacts": [
+    {
+      "path": "real.py",
+      "sha256": "77741e10c86fa41532d739dcd572fa1168161aa8e4b376604ef2b4084f054758",
+      "sha256_after": "77741e10c86fa41532d739dcd572fa1168161aa8e4b376604ef2b4084f054758"
+    }
+  ],
+  "output_directory": "extrema",
+  "declared_results": [
+    "extrema/real.csv"
+  ],
+  "outputs": [
+    {
+      "path": "extrema/stdout.txt",
+      "sha256": "c5ff157a0fe9dc2e47e027f8183ab96dbcb4add96f5a452293e6ab00742c8557",
+      "kind": "log"
+    },
+    {
+      "path": "extrema/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "log"
+    },
+    {
+      "path": "extrema/real.csv",
+      "sha256": "3b9e4795478644724d54c3e6c98bd137d991fd4fc5ea6360cb1bba8e9806aa5c",
+      "kind": "result"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": true
+    },
+    {
+      "check": "declared result files are present, distinct and regular",
+      "passed": true
+    }
+  ],
+  "result": "Run completed; mathematical assertion requires interpretation and review.",
+  "residual_risks": [
+    "Command success does not establish the mathematical interpretation.",
+    "Only listed input artifacts are pinned; external dependencies need recorded versions.",
+    "The thread cap uses conventional environment variables; a child program may ignore them."
+  ]
+}

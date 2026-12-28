@@ -1,0 +1,42 @@
+{
+  "model_id": "GPT-6 (exact ID unavailable)",
+  "claim_id": "audit",
+  "mathematics": {
+    "assertion_tested": "Independently certify each disk and real bracket by integration. Check all signs of first and second differences.",
+    "coefficient_domain": "Acb validated integral with 170-bit complex balls. Change of variable x=exp(-u); integrate from 0 to 120 with elementary tail majorants.",
+    "conventions": "F(z)=sum n^(-n) z^n, n starts at 1. k starts at 1 on positive imaginary side. Derivative order m starts at 1.",
+    "inputs": [
+      "500 complex centres, 499 gaps, 498 differences, 220 real endpoints"
+    ],
+    "bounds": {
+      "range": "500 complex centres, 499 gaps, 498 differences, 220 real endpoints"
+    },
+    "non_claims": [
+      "Universal claims use the accompanying analytic proof, not extrapolation."
+    ]
+  },
+  "software": [
+    {
+      "name": "Python",
+      "version": "3.12.14"
+    },
+    {
+      "name": "python-flint",
+      "version": "0.9.0"
+    },
+    {
+      "name": "FLINT",
+      "version": "3.6.0"
+    }
+  ],
+  "execution_artifacts": [
+    "audit.py",
+    "roots/zeros.csv",
+    "extrema/real.csv"
+  ],
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  }
+}

@@ -1,0 +1,14 @@
+500 disks. Upper bound for centre residuals [2.1545974e-37 +/- 2.40e-45] lower bound for absolute derivatives [0.40061394 +/- 9.00e-10]
+499 gaps, 498 second differences, 500 phases passed.
+gap 1 [17.0931974577529560617419 +/- 3.86e-23] difference from 2*pi*e [0.013729012405821931 +/- 1.86e-19]
+gap 20 [17.0794856352711066452291 +/- 2.86e-23] difference from 2*pi*e [1.7189923972514302e-5 +/- 2.68e-23]
+gap 21 [17.0794683641264650139374 +/- 8.46e-24] difference from 2*pi*e [-8.1220669116989693e-8 +/- 2.89e-25]
+gap 22 [17.0794539443516247866068 +/- 1.12e-23] difference from 2*pi*e [-1.4500995509344320e-5 +/- 2.91e-22]
+gap 41 [17.0793826832767372679497 +/- 2.89e-23] difference from 2*pi*e [-8.5762070396862977e-5 +/- 3.73e-22]
+gap 42 [17.0793826213731365281197 +/- 8.65e-24] difference from 2*pi*e [-8.5823973997602807e-5 +/- 3.94e-22]
+gap 43 [17.0793826631140899413704 +/- 1.93e-23] difference from 2*pi*e [-8.5782233044189557e-5 +/- 2.80e-22]
+gap 499 [17.0794577460697294477994 +/- 3.19e-24] difference from 2*pi*e [-1.0699277404683128e-5 +/- 3.02e-22]
+peak phase correction [0.04781890281607812189059 +/- 2.94e-25]
+minimum phase correction in sample [0.0005433640265595561626555 +/- 3.59e-26]
+All 220 real endpoints passed the integral sign check.
+

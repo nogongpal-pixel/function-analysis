@@ -1,0 +1,120 @@
+{
+  "schema_version": 2,
+  "claim_id": "zeros",
+  "repository": {
+    "commit": "unavailable",
+    "dirty": true
+  },
+  "command": [
+    "python",
+    "zeros.py",
+    "roots/zeros.csv"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "runner-python",
+        "version": "3.12.14"
+      },
+      {
+        "name": "Python",
+        "version": "3.12.14"
+      },
+      {
+        "name": "python-flint",
+        "version": "0.9.0"
+      },
+      {
+        "name": "FLINT",
+        "version": "3.6.0"
+      }
+    ],
+    "hardware": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "mathematics": {
+    "assertion_tested": "Certify one simple root by Rouche in each specified disk. Check separation, phase corrections and signs of 499 gaps.",
+    "coefficient_domain": "Complex Arb balls, block precision 10*end+240 bits, centres at 40 significant digits.",
+    "conventions": "F(z)=sum n^(-n) z^n, n starts at 1. k starts at 1 on positive imaginary side. Derivative order m starts at 1.",
+    "inputs": [
+      "k=1..500; N=18k+220; radius 1e-28"
+    ],
+    "bounds": {
+      "range": "k=1..500; N=18k+220; radius 1e-28"
+    },
+    "non_claims": [
+      "The count of all roots in each strip and the tail k>=500 require analytic arguments."
+    ]
+  },
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  },
+  "run": {
+    "started_at": "2026-12-28T16:12:14.945206+00:00",
+    "runtime_seconds": 71.355323,
+    "exit_status": 0,
+    "status": "completed",
+    "timeout_seconds": 3200.0,
+    "max_output_bytes": 4194304,
+    "resource_limits": {
+      "memory_bytes": null,
+      "cpu_seconds": null,
+      "max_cores": null,
+      "max_threads": 1
+    },
+    "missing_results": [],
+    "invalid_results": []
+  },
+  "execution_artifacts": [
+    "zeros.py"
+  ],
+  "input_artifacts": [
+    {
+      "path": "zeros.py",
+      "sha256": "0db3b50e5027f4b28ce5cc24b765f65e57f9b6ab31908a22e92b35b34bcf98c7",
+      "sha256_after": "0db3b50e5027f4b28ce5cc24b765f65e57f9b6ab31908a22e92b35b34bcf98c7"
+    }
+  ],
+  "output_directory": "roots",
+  "declared_results": [
+    "roots/zeros.csv"
+  ],
+  "outputs": [
+    {
+      "path": "roots/stdout.txt",
+      "sha256": "6fdea36ad029a21f4f0fb7f621bcb4b09163a3484b15239b5aa0dcb76ca35612",
+      "kind": "log"
+    },
+    {
+      "path": "roots/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "log"
+    },
+    {
+      "path": "roots/zeros.csv",
+      "sha256": "53ec7614ce7b75a64b6d7f93a13a67b94502a25c9d50bcdf811a9d68e6b0d3fd",
+      "kind": "result"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": true
+    },
+    {
+      "check": "declared result files are present, distinct and regular",
+      "passed": true
+    }
+  ],
+  "result": "Run completed; mathematical assertion requires interpretation and review.",
+  "residual_risks": [
+    "Command success does not establish the mathematical interpretation.",
+    "Only listed input artifacts are pinned; external dependencies need recorded versions.",
+    "The thread cap uses conventional environment variables; a child program may ignore them."
+  ]
+}

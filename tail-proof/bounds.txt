@@ -1,0 +1,7 @@
+case L>= 8 upper constants for |A|^2, L^2 ImA, L^2 |K|, L^2 |K-DK|
+[1.23836080984 +/- 1.57e-12] [1.54620841985 +/- 9.12e-14] [0.943517102508 +/- 2.87e-13] [1.20729190724 +/- 4.37e-13]
+lower and required bounds for L^3 Im V [0.947925743342 +/- 4.90e-13] [0.898015811171 +/- 1.72e-14]
+case L>= 9 upper constants for |A|^2, L^2 ImA, L^2 |K|, L^2 |K-DK|
+[1.23761500994 +/- 1.70e-12] [1.91544997000 +/- 1.69e-12] [1.15406479594 +/- 1.09e-12] [1.46387433926 +/- 1.52e-12]
+lower and required bounds for L^3 Im V [0.583844978507 +/- 3.19e-13] [0.518083760038 +/- 2.15e-13]
+Numerical inequalities passed. See analytic proof for application.

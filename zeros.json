@@ -1,0 +1,40 @@
+{
+  "model_id": "GPT-6 (exact ID unavailable)",
+  "claim_id": "zeros",
+  "mathematics": {
+    "assertion_tested": "Certify one simple root by Rouche in each specified disk. Check separation, phase corrections and signs of 499 gaps.",
+    "coefficient_domain": "Complex Arb balls, block precision 10*end+240 bits, centres at 40 significant digits.",
+    "conventions": "F(z)=sum n^(-n) z^n, n starts at 1. k starts at 1 on positive imaginary side. Derivative order m starts at 1.",
+    "inputs": [
+      "k=1..500; N=18k+220; radius 1e-28"
+    ],
+    "bounds": {
+      "range": "k=1..500; N=18k+220; radius 1e-28"
+    },
+    "non_claims": [
+      "The count of all roots in each strip and the tail k>=500 require analytic arguments."
+    ]
+  },
+  "software": [
+    {
+      "name": "Python",
+      "version": "3.12.14"
+    },
+    {
+      "name": "python-flint",
+      "version": "0.9.0"
+    },
+    {
+      "name": "FLINT",
+      "version": "3.6.0"
+    }
+  ],
+  "execution_artifacts": [
+    "zeros.py"
+  ],
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  }
+}

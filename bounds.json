@@ -1,0 +1,40 @@
+{
+  "model_id": "GPT-6 (exact ID unavailable)",
+  "claim_id": "bounds",
+  "mathematics": {
+    "assertion_tested": "Check scalar bounds at L=8 and L=9 for the proof of convexity of the continuous zero curve.",
+    "coefficient_domain": "Arb real ball arithmetic, 192 bits",
+    "conventions": "F(z)=sum n^(-n) z^n, n starts at 1. k starts at 1 on positive imaginary side. Derivative order m starts at 1.",
+    "inputs": [
+      "Two cases L in [8,9] and [9,infinity); tests at the indicated endpoints after analytic majorization"
+    ],
+    "bounds": {
+      "range": "Two cases L in [8,9] and [9,infinity); tests at the indicated endpoints after analytic majorization"
+    },
+    "non_claims": [
+      "This tests numerical inequalities only."
+    ]
+  },
+  "software": [
+    {
+      "name": "Python",
+      "version": "3.12.14"
+    },
+    {
+      "name": "python-flint",
+      "version": "0.9.0"
+    },
+    {
+      "name": "FLINT",
+      "version": "3.6.0"
+    }
+  ],
+  "execution_artifacts": [
+    "bounds.py"
+  ],
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  }
+}
