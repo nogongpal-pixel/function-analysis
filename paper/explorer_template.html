@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>소포모어의 꿈 함수 · 영점 탐색</title>
+<style>
+:root{--ink:#102f43;--muted:#466273;--sea:#006f66;--rust:#ad401c;--line:#d3dfe0;--mint:#e4f3ed;--page:#f6f7f2}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--page);font:15px/1.6 system-ui,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR",sans-serif;word-break:keep-all}
+main{max-width:1220px;padding:32px clamp(16px,4.4vw,60px);margin:auto}
+header,.line,.ctrl,nav,.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.line{justify-content:space-between}
+header{padding-bottom:21px;border-bottom:1px solid var(--line)}
+.tag{font-size:12px;font-weight:750;color:var(--sea);letter-spacing:.1em;display:flex;align-items:center;gap:8px}
+.tag:before{content:'';display:inline-block;width:9px;height:9px;border:2px solid var(--sea);border-radius:50%}
+h1,h2,p{margin:0}
+h1{font-size:clamp(25px,3vw,36px);letter-spacing:-.045em;line-height:1.33;margin-top:8px}
+.formula{font:italic 25px Georgia,"Times New Roman",serif;display:flex;align-items:center;gap:9px}
+.sum{font-size:31px;line-height:1.1;display:inline-grid;justify-items:center;align-items:center;font-style:normal}
+.sum span{font-size:12px}
+button,input{font:inherit;color:inherit}
+button{border:1px solid var(--line);border-radius:7px;background:#fff;cursor:pointer;padding:7px 13px;font-weight:630;font-size:14px;min-height:38px;transition:background .15s}
+button:hover{background:var(--mint);border-color:var(--sea)}
+button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #e59435;outline-offset:3px}
+nav{gap:6px;margin:21px 0 22px}
+nav button{background:transparent;border-color:transparent;color:var(--muted);padding:8px 13px}
+.panel{background:white;border:1px solid var(--line);border-radius:15px;overflow:hidden}
+section.top{padding:22px 25px 10px}
+h2{font-size:22px;letter-spacing:-.04em}
+#lede{color:var(--muted);font-size:14px;margin-top:6px}
+#scale{display:flex;gap:5px}
+#scale button{font-size:13px;padding:5px 10px;min-height:34px}
+.content{display:grid;grid-template-columns:minmax(0,1fr) 302px;padding:0 25px 22px;gap:22px;align-items:start}
+.plot{min-width:0}
+.chart{display:block;width:100%;height:330px;touch-action:pan-y;cursor:crosshair}
+.chart text{fill:var(--muted);font-variant-numeric:tabular-nums;font-size:11px}
+.chart text.label{fill:var(--ink);font-weight:700;font-size:12px}
+.chart text.hot{fill:var(--rust);font-weight:750;font-size:12px}
+.chart text.ref{fill:var(--sea);font-weight:680}
+.axis{stroke:#dbe6e7;stroke-width:1}
+.actions{margin-top:4px;gap:8px}
+.actions button{padding:5px 9px;font-size:13px;min-height:34px}
+.actions label{color:var(--muted);font-size:13px}
+aside{background:#f1f6f5;border-radius:11px;padding:18px;margin-top:14px;min-width:0}
+.ctrl{justify-content:space-between;gap:5px;flex-wrap:nowrap}
+.ctrl button{font-size:19px;line-height:1;width:40px;padding:3px}
+#pos{font-weight:750;font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type=range]{display:block;margin:14px 0;width:100%;accent-color:var(--sea);cursor:pointer}
+#stats{font-variant-numeric:tabular-nums}
+.stat{padding:9px 0;border-top:1px solid #d7e4e1;min-width:0}
+.stat strong{font-size:17px;line-height:1.42;display:block;font-family:ui-monospace,Consolas,monospace;overflow-wrap:anywhere;letter-spacing:-.025em}
+.stat span{font-size:12px;color:var(--muted)}
+.stat:first-child strong{color:var(--sea);font-size:20px}
+#status{background:#e1eeea;color:#14544d;border-radius:6px;padding:9px 11px;font-size:13px;font-weight:650;margin-top:8px}
+.detail{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;padding:17px 25px;background:#fafbf8;border-top:1px solid var(--line)}
+#detail{font-size:14px}
+.detail button{color:var(--sea);font-size:13px}
+footer{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,52px);padding:20px 3px;font-size:13px;color:var(--muted)}
+footer strong{color:var(--ink);display:block;margin-bottom:5px;font-size:14px}
+[hidden]{display:none!important}
+#data{display:none}
+@media(max-width:900px){.content{grid-template-columns:minmax(0,1fr) 260px;gap:14px;padding:0 17px 20px}section.top{padding:18px 17px 9px}aside{padding:14px}.stat:first-child strong,.stat strong{font-size:16px}.detail{padding:14px 17px}.actions label{display:none}}
+@media(max-width:760px){main{padding:20px 12px}header{gap:16px;padding:0 4px 15px}.formula{font-size:21px}.sum{font-size:24px}.sum span{font-size:10px}.content{grid-template-columns:1fr;gap:5px}.chart{height:275px}aside{margin-top:8px}nav{gap:5px;margin:13px 0}nav button{padding:7px 8px;font-size:13px}h2{font-size:20px}.detail,footer{grid-template-columns:1fr}.detail button{justify-self:start}#stats{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.stat:first-child{grid-column:1/-1}.stat strong{font-size:14px}.stat:first-child strong{font-size:18px}#lede{font-size:13px}.actions{gap:5px}.actions button{font-size:12px;padding:6px 8px}footer{gap:13px;padding:15px 4px}}
+@media(max-width:390px){#stats{grid-template-columns:1fr}.content{padding:0 12px 14px}.stat{padding:7px 0}.chart{height:252px}}
+@media print{body{background:white}button,input,nav,.actions{display:none}main{padding:0}.content{grid-template-columns:1fr 260px}.panel{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div><div class="tag">함수 연구 노트　/　복소해석</div><h1>소포모어의 꿈 함수</h1></div>
+ <div class="formula" aria-label="F(z)는 n이 1부터 무한대까지 (z 나누기 n)의 n제곱의 합">
+ F(z) = <div class="sum"><span>∞</span>∑<span>n = 1</span></div><div>(z/n)<sup>n</sup></div></div>
+</header>
+<nav id="tabs" aria-label="살펴볼 그래프"></nav>
+<div class="panel">
+ <section class="top">
+  <div class="line"><h2 id="title"></h2><div id="scale" aria-label="그래프 범위"><button id="near">확대</button><button id="all">전체</button></div></div>
+  <p id="lede"></p>
+ </section>
+ <div class="content">
+  <div class="plot">
+   <svg class="chart" id="chart" role="img" aria-label="선택한 데이터의 그래프" xmlns="http://www.w3.org/2000/svg"></svg>
+   <div class="actions" id="actions"></div>
+  </div>
+  <aside aria-label="선택한 값">
+   <div class="ctrl"><button id="prev" aria-label="이전 값">‹</button><span id="pos"></span><button id="next" aria-label="다음 값">›</button></div>
+   <input type="range" min="0" max="498" step="1" id="slider" aria-label="데이터 선택">
+   <div id="stats" aria-live="polite"></div>
+   <div id="status"></div>
+  </aside>
+ </div>
+ <div class="detail"><p id="detail"></p><button id="save">현재 데이터 저장 ↓</button></div>
+</div>
+<footer>
+ <div><strong>그래프 읽기</strong>점을 누르거나 슬라이더를 움직여 값을 선택해 보세요. 영점은 위쪽 반평면에서 허수부가 작은 순으로 셉니다. 점을 이은 선은 순서를 보여 줍니다.</div>
+ <div><strong>검증 범위</strong>복소 영점 500개는 반지름 10⁻²⁸인 원판으로, 도함수의 실수 영점 110개는 반지름 10⁻²⁵인 구간으로 검증했습니다. 화면의 값은 반올림한 근삿값입니다.</div>
+</footer>
+<noscript>이 파일의 그래프를 사용하려면 브라우저에서 자바스크립트를 켜 주세요.</noscript>
+</main>
+<script type="application/json" id="data">@@DATA@@</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const {z,gaps,steps,deriv,curve}=JSON.parse($('data').textContent);
+const fmt=(x,n=10)=>Number(x).toFixed(n).replace('-','−');
+const plus=(x,n=9)=>(+x>0?'+':'')+fmt(x,n);
+const point=(i)=>[+z[i][1],+z[i][0]];
+const iMin=curve.findIndex(p=>Math.abs(+p[0]-Number(deriv[0][1]))<1e-10);
+const iInf=curve.findIndex(p=>Math.abs(+p[0]-Number(deriv[1][1]))<1e-10);
+const iReal=x=>curve.findIndex(p=>+p[0]===x);
+const data={
+ gap:{tab:'영점 간격', title:'간격이 가장 좁아지는 곳', unit:'10⁶ × (dₖ − 2πe)', x:'k',
+  lede:'dₖ는 k번째 영점에서 다음 영점까지의 높이 차이입니다. 세로축에서 0은 간격이 2πe인 경우입니다.',
+  points:gaps.map((g,i)=>[i+1,1e6*Number(g[1])]), initial:41, focus:[16,99], guides:[20,41], ref:0,
+  quick:[['첫 간격',0],['기준 초과 · 20',19],['첫 미달 · 21',20],['최소 · 42',41],['끝 · 499',498]],
+  info:i=>[['높이 차이 dₖ',fmt(gaps[i][0],12)],['2πe와의 차이',plus(gaps[i][1],12)],['아래 영점의 높이',fmt(z[i][1],9)]],
+  status:i=>i===41?'42번째와 43번째 사이가 가장 좁습니다.':i===20?'처음으로 2πe보다 작아집니다.':i<20?'2πe보다 넓은 간격입니다.':i<41?'2πe보다 작고 계속 줄어듭니다.':'간격이 다시 커지며 2πe에 접근합니다.',
+  detail:'기준 간격은 2πe ≈ 17.079468445347입니다. 간격은 42번째까지 감소합니다. 그 뒤로는 증가하며 2πe보다 작은 쪽에서 가까워집니다.',
+  table:['k,gap,gap_minus_period',...gaps.map((p,i)=>[i+1,...p].join(','))]},
+ phase:{tab:'높이 오차', title:'기준 높이에서 얼마나 떨어져 있나', unit:'δₖ', x:'k',
+  lede:'δₖ는 실제 높이에서 기준 높이 2πe(k − 1/8)을 뺀 값입니다.',
+  points:z.map((p,i)=>[i+1,+p[2]]), initial:20, focus:[0,99], guides:[20], ref:0,
+  quick:[['첫 영점',0],['최대 · 21',20],['다음 · 22',21],['100번째',99],['500번째',499]],
+  info:i=>[['높이 오차 δₖ',fmt(z[i][2],12)],['실제 높이',fmt(z[i][1],9)],['기준 높이',fmt(Number(z[i][1])-Number(z[i][2]),9)]],
+  status:i=>i===20?'높이 오차가 가장 큰 영점입니다.':i<20?'21번째까지 오차가 커집니다.':'오차가 줄어들며 0에 접근합니다.',
+  detail:'오차는 언제나 양수이며 0.048보다 작습니다. δₖ₊₁ − δₖ = dₖ − 2πe이므로 간격이 처음 2πe 아래로 내려갈 때 오차가 최대가 됩니다.',
+  table:['k,real,imag,height_offset',...z.map((p,i)=>[i+1,...p].join(','))]},
+ zeros:{tab:'복소 영점',title:'복소 영점이 그리는 곡선', unit:'실수부 Xₖ', x:'허수부 Yₖ',
+  lede:'긴 영점 배열을 가로로 눕혀서 봅니다. 오른쪽으로 갈수록 허수부가 크고 아래쪽일수록 실수부가 작습니다.',
+  points:z.map((p,i)=>point(i)),initial:0,focus:[0,14],guides:[],ref:null,
+  quick:[['첫 영점',0],['두 번째',1],['10번째',9],['100번째',99],['500번째',499]],
+  info:i=>[['실수부',fmt(z[i][0],12)],['허수부',fmt(z[i][1],10)],['높이 오차',fmt(z[i][2],10)]],
+  status:i=>'허수부가 '+(2*i+1)+'πe와 '+(2*i+3)+'πe 사이인 유일한 영점입니다.',
+  detail:'원점을 제외한 모든 영점은 실수부가 음수입니다. 표시한 각 점의 아래쪽 반평면 켤레도 영점입니다. 복소평면 전체에서 모든 영점은 단순합니다.',
+  table:['k,real,imag,disk_radius',...z.map((p,i)=>[i+1,p[0],p[1],'1e-28'].join(','))]},
+ real:{tab:'실수 그래프',title:'실수축의 최소점과 변곡점',unit:'F(x)',x:'x',
+  lede:'변수가 음의 무한대로 갈 때 F(x)는 점선 y = −1에 아래쪽에서 접근합니다.',
+  points:curve.map(p=>p.map(Number)),initial:iMin,focus:[iReal(-14),iReal(-2)],guides:[iMin,iInf],ref:-1,
+  quick:[['변곡점',iInf],['최소점',iMin],['−1',iReal(-1)],['원점',iReal(0)],['1',iReal(1)]],
+  info:i=>[['함숫값 F(x)',fmt(curve[i][1],11)],['입력 x',fmt(curve[i][0],10)],['수평 점근선과의 차이',plus(1+Number(curve[i][1]),9)]],
+  status:i=>i===iMin?'F′(x) = 0인 유일한 최소점입니다.':i===iInf?'F″(x) = 0인 유일한 변곡점입니다.':i===iReal(0)?'유일한 실수 영점입니다.':i<iMin?'그래프가 내려가는 구간입니다.':'그래프가 올라가는 구간입니다.',
+  detail:'이 그래프는 x = −24부터 2까지의 급수 근삿값을 보여 줍니다. 균등 표본에 검증한 최소점과 변곡점을 추가했습니다. 모든 실수에서 F(x)의 부호는 x의 부호와 같습니다.',
+  table:['x,F',...curve.map(p=>p.join(','))]},
+ steps:{tab:'미분과 이동',title:'미분할 때마다 영점이 움직이는 거리',unit:'xₘ − xₘ₊₁',x:'m',
+  lede:'xₘ은 m차 도함수의 유일한 실수 영점입니다. 연속하는 차수 사이의 이동 거리를 봅니다.',
+  points:steps.map((p,i)=>[i+1,+p]),initial:0,focus:[0,98],guides:[],ref:Math.E,
+  quick:[['1차',0],['2차',1],['10차',9],['50차',49],['99차',98]],
+  info:i=>[['왼쪽으로 이동한 거리',fmt(steps[i],11)],['현재 영점',fmt(deriv[i][1],9)],['다음 영점',fmt(deriv[i+1][1],9)]],
+  status:i=>'자연상수 e보다 '+fmt(Number(steps[i])-Math.E,8)+'만큼 큽니다.',
+  detail:'각 차수에 실수 영점이 정확히 하나 있습니다. 이동 거리는 e ≈ 2.71828183보다 크며, 차수가 높아질수록 줄어들어 e에 수렴합니다.',
+  table:['m,x_m,x_m_plus_one,distance',...steps.map((v,i)=>[i+1,deriv[i][1],deriv[i+1][1],v].join(','))]},
+ scaled:{tab:'고차 근사',title:'제곱근 보정항의 크기',unit:'(−xₘ/e − m) / √m',x:'m',
+  lede:'실수 영점을 −e로 나눈 뒤 m을 빼고 √m으로 나누면 한 상수에 가까워집니다.',
+  points:deriv.map(p=>[p[0],+p[2]]),initial:99,focus:[0,99],guides:[],ref:0.7649508673897596,
+  quick:[['1차',0],['10차',9],['100차',99],['500차',107],['1000차',109]],
+  info:i=>[['정규화한 값',fmt(deriv[i][2],12)],['실제 영점 xₘ',fmt(deriv[i][1],9)],['영점과 세 항 보정식의 차이',plus(deriv[i][3],10)]],
+  status:i=>'극한 c보다 '+fmt(Number(deriv[i][2])-0.7649508673897596,8)+'만큼 큽니다.',
+  detail:'점선은 c ≈ 0.764950867390입니다. 1차부터 100차까지 매 차수를 표시하고 그 뒤로는 1000차까지 열 개의 차수를 골랐습니다. 보정식은 연구 노트 7쪽에 있습니다.',
+  table:['m,root,scaled,error,approximation',...deriv.map(p=>p.join(','))]},
+};
+let mode='gap', model=data[mode], selected=model.initial, zoom=true, geom;
+function button(parent,label,fn){
+  const b=document.createElement('button');
+  b.textContent=label;
+  b.addEventListener('click',fn);
+  parent.append(b);
+  return b;
+}
+function extent(){return zoom?model.focus:[0,model.points.length-1]}
+function marks(min,max,n){
+  const target=(max-min)/n;
+  const unit=10**Math.floor(Math.log10(target));
+  const step=unit*[1,2,2.5,5,10].find(a=>a*unit>=target*(1-1e-10));
+  const ticks=[];
+  for(let k=Math.ceil(min/step-1e-8);k<=Math.floor(max/step+1e-8);k++)ticks.push(+(k*step).toPrecision(10));
+  return ticks;
+}
+function draw(){
+  const el=$('chart');
+  const w=Math.max(240,el.clientWidth), h=Math.max(210,el.clientHeight);
+  const [first,end]=extent(), subset=model.points.slice(first,end+1);
+  const left=w<430?45:58, right=w-20, top=40, bot=h-33;
+  const xMin=subset[0][0], xMax=subset.at(-1)[0];
+  const vals=subset.map(p=>p[1]);
+  if(model.ref!==null)vals.push(model.ref);
+  let low=Math.min(...vals),high=Math.max(...vals),pad=(high-low)*.07;
+  low-=pad; high+=pad;
+  const X=v=>left+(right-left)*(v-xMin)/(xMax-xMin);
+  const Y=v=>bot-(bot-top)*(v-low)/(high-low);
+  geom={left,right,xMin,xMax,w};
+  const line=(x,y,a,b,css='class="axis"')=>'<line x1="'+x+'" x2="'+a+'" y1="'+y+'" y2="'+b+'" '+css+'/>';
+  const label=(x,y,s,anchor='middle',cls='')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" class="'+cls+'">'+s+'</text>';
+  const dot=(x,y,r,c,b=1)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="white" stroke-width="'+b+'"/>';
+  let svg=label(left,19,model.unit,'start','label')+label(right,19,model.x+' →','end','label');
+  for(const y of marks(low,high,h>280?6:5)){
+    svg+=line(left,Y(y),right,Y(y)) + label(left-8,Y(y)+4,String(y).replace('-','−'),'end');
+  }
+  for(const x of marks(xMin,xMax,Math.max(3,Math.floor((right-left)/59)))){
+    svg+=line(X(x),top,X(x),bot)+label(X(x),bot+19,String(x).replace('-','−'));
+  }
+  if(model.ref!==null){
+    const ry=Y(model.ref);
+    svg+=line(left,ry,right,ry,'stroke="#697f83" stroke-width="1.35" stroke-dasharray="5 4"');
+    const name={steps:'e',scaled:'c',real:'y = −1',gap:'2πe',phase:'0'}[mode];
+    if(name&&mode!=='phase')svg+=label(mode==='real'?left+4:right-3,ry-5,name,mode==='real'?'start':'end','ref');
+  }
+  const path=subset.map(p=>X(p[0]).toFixed(2)+','+Y(p[1]).toFixed(2)).join(' ');
+  svg+='<polyline points="'+path+'" fill="none" stroke="#00776c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>';
+  if(subset.length<=110&&mode!=='real'){
+    subset.forEach(p=>{svg+=dot(X(p[0]),Y(p[1]),subset.length<35?3.8:2.3,'#00776c',.8)});
+  }
+  for(const i of model.guides){
+    if(i<first||i>end) continue;
+    const [vx,vy]=model.points[i], x=X(vx), y=Y(vy);
+    svg+=dot(x,y,4.7,'#ad401c',1.5);
+    if(mode==='gap'&&!zoom)continue;
+    if(mode==='real'&&w<430&&!zoom)continue;
+    const hint=mode==='real'?(i===iMin?'최소':'변곡'):(i+1)+'번째';
+    const rightSide=x<(left+right)/2;
+    const tx=x+(rightSide?12:-12), ty=y<top+35?y+26:y-18;
+    svg+=label(tx,ty,hint,rightSide?'start':'end','hot');
+  }
+  const [sx,sy]=model.points[selected];
+  svg+=line(X(sx),top,X(sx),bot,'stroke="#ae441f" stroke-width="1.1" stroke-dasharray="3 3"');
+  svg+=dot(X(sx),Y(sy),6.1,'#ae441f',2.2);
+  el.setAttribute('viewBox','0 0 '+w+' '+h);
+  el.setAttribute('aria-label',model.title+'. '+$('pos').textContent+'. '+$('stats').textContent);
+  el.innerHTML=svg;
+}
+function render(){
+  const [first,end]=extent();
+  if(selected<first||selected>end)zoom=false;
+  $('slider').max=model.points.length-1;
+  $('slider').value=selected;
+  $('prev').disabled=selected===0;
+  $('next').disabled=selected===model.points.length-1;
+  $('pos').textContent=mode==='real'?'x = '+fmt(curve[selected][0],4):mode==='steps'||mode==='scaled'?'m = '+deriv[selected][0]:'k = '+(selected+1);
+  $('slider').setAttribute('aria-valuetext',$('pos').textContent);
+  $('near').setAttribute('aria-pressed',String(zoom));
+  $('all').setAttribute('aria-pressed',String(!zoom));
+  $('stats').innerHTML=model.info(selected).map(p=>'<div class="stat"><span>'+p[0]+'</span><strong>'+p[1]+'</strong></div>').join('');
+  $('status').textContent=model.status(selected);
+  document.querySelectorAll('#actions button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.i===selected)));
+  draw();
+}
+function pick(i){
+  selected=Math.max(0,Math.min(model.points.length-1,i));
+  render();
+}
+function openView(id){
+  mode=id;
+  model=data[id];
+  selected=model.initial;
+  zoom=mode!=='real'&&mode!=='steps';
+  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.name===mode)));
+  $('title').textContent=model.title;
+  $('lede').textContent=model.lede;
+  $('detail').textContent=model.detail;
+  $('actions').innerHTML='<label>바로 보기</label>';
+  for(const [text,i] of model.quick)button($('actions'),text,()=>pick(i)).dataset.i=i;
+  $('scale').hidden=mode==='steps';
+  $('near').textContent=({gap:'17–100',phase:'첫 100개',zeros:'첫 15개',real:'음수 구간',scaled:'100차까지'}[mode]||'확대');
+  $('all').textContent='전체';
+  render();
+}
+for(const id in data)button($('tabs'),data[id].tab,()=>openView(id)).dataset.name=id;
+$('prev').onclick=()=>pick(selected-1);
+$('next').onclick=()=>pick(selected+1);
+$('slider').oninput=e=>pick(Number(e.target.value));
+$('near').onclick=()=>{
+  zoom=true;
+  if(selected<model.focus[0]||selected>model.focus[1])selected=model.initial;
+  render();
+};
+$('all').onclick=()=>{zoom=false;render()};
+function choose(e){
+  const rect=$('chart').getBoundingClientRect();
+  const xx=(e.clientX-rect.left)*geom.w/rect.width;
+  const x=geom.xMin+(xx-geom.left)*(geom.xMax-geom.xMin)/(geom.right-geom.left);
+  const [start,end]=extent();
+  let best=start;
+  for(let j=start+1;j<=end;j++){
+    if(Math.abs(model.points[j][0]-x)<Math.abs(model.points[best][0]-x))best=j;
+  }
+  if(best!==selected)pick(best);
+}
+$('chart').onpointerdown=e=>{if(e.pointerType==='mouse')$('chart').setPointerCapture(e.pointerId);choose(e)};
+$('chart').onpointermove=e=>{if(e.buttons===1)choose(e)};
+$('save').onclick=()=>{
+  const href=URL.createObjectURL(new Blob([model.table.join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'}));
+  const a=document.createElement('a');
+  a.href=href;a.download='F-'+mode+'.csv';
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(href),1500);
+};
+window.addEventListener('resize',draw);
+openView('gap');
+</script>
+</body>
+</html>

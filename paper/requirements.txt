@@ -1,0 +1,4 @@
+# Optional. To regenerate the vector plots from the CSV files.
+numpy==2.3.5
+scipy==1.17.0
+reportlab==4.4.9
