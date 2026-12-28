@@ -1,0 +1,80 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[paperwidth=210mm,paperheight=297mm,left=18mm,right=18mm,top=21mm,bottom=20mm,headheight=22pt,headsep=7pt,footskip=25pt]{geometry}
+% This document does not use Korean auto-labels. Some distributions omit this optional data.
+\IfFileExists{kolabels-utf.sty}{}{\expandafter\def\csname ver@kolabels-utf.sty\endcsname{2020/01/01}}
+\usepackage{fontspec,xetexko}
+\usepackage{amsmath,amssymb,mathtools,booktabs,graphicx,array}
+\usepackage[table]{xcolor}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\setmainfont{Open Sans}
+\setsansfont{Open Sans}
+\setmonofont{Latin Modern Mono}
+\setmainhangulfont{Noto Serif CJK KR}[BoldFont={Noto Serif CJK KR Bold}]
+\setsanshangulfont{Noto Sans CJK KR}[BoldFont={Noto Sans CJK KR Bold}]
+\definecolor{ink}{HTML}{153449}
+\definecolor{sea}{HTML}{00756C}
+\definecolor{mist}{HTML}{E9F5F2}
+\definecolor{rust}{HTML}{AF451F}
+\definecolor{sub}{HTML}{455E6D}
+\definecolor{rulecol}{HTML}{C7D9DA}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={소포모어의 꿈 함수와 영점의 간격},pdfauthor={OpenAI Codex},bookmarksopen=true}
+\newcommand{\press}[1]{{\sffamily\bfseries\color{sea}#1}}
+\newcommand{\red}[1]{{\sffamily\bfseries\color{rust}#1}}
+\newcommand{\soft}[1]{{\sffamily\small\color{sub}#1}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\color{sea}\bfseries\footnotesize 복소해석 연구 노트 \hspace{6pt} / \hspace{6pt} 소포모어의 꿈 함수}
+\fancyhead[R]{\sffamily\footnotesize\color{sub} 2026. 12. 28}
+\fancyfoot[L]{\sffamily\footnotesize\color{sub} $F(z)=\sum_{n\ge1}(z/n)^n$}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulecol}\leaders\hrule height .5pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.8pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.30}
+\linespread{1.22}
+\newcommand{\pg}[3]{\clearpage\pdfbookmark[0]{#3}{pg#1}\noindent
+{\sffamily\bfseries\small\color{sea}#1\quad #2}\par\vspace{1pt}
+{\fontsize{20}{27}\selectfont\sffamily\bfseries\color{ink}#3}\par\vspace{3pt}}
+\newcommand{\hd}[1]{\par\vspace{5pt}{\sffamily\bfseries\color{sea}\large #1}\par\nobreak}
+\newcommand{\block}[1]{\par\vspace{2pt}\begingroup\setlength{\fboxsep}{10pt}\colorbox{mist}{\begin{minipage}{\dimexpr\textwidth-20pt}\sffamily\color{ink}#1\end{minipage}}\par\endgroup}
+\newcommand{\fig}[2]{\par\includegraphics[width=\textwidth]{fig/#1.pdf}\par\vspace{-7pt}\soft{#2}\par}
+\newcommand{\sn}[1]{\par\vfill\soft{#1}\par}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\R}{\operatorname{Re}}
+\newcommand{\I}{\operatorname{Im}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Log}{\operatorname{Log}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\zt}{\mathcal Z_F}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\smallbody}{\fontsize{10.95}{13.92}\selectfont}
+\newcommand{\rowhead}{\rowcolor{mist}}
+\AtBeginDocument{\abovedisplayskip=6pt\belowdisplayskip=6pt\abovedisplayshortskip=4pt\belowdisplayshortskip=4pt}
+\begin{document}\color{ink}\raggedbottom
+\pdfbookmark[0]{주요 결과}{top}
+{\sffamily\bfseries\color{sea}\small 특수함수 \quad / \quad 실수에서 복소평면까지}\par
+{\fontsize{25}{32}\selectfont\sffamily\bfseries 소포모어의 꿈 함수와 영점의 간격}\par
+\vspace{1pt}
+\block{\centering\large $\displaystyle F(z)=z\int_0^1 x^{-zx}\dd x=\sum_{n=1}^{\infty}\frac{z^n}{n^n}$}
+\vspace{1pt}
+이 함수에 실수를 넣으면 그래프는 한 번 내려갔다 올라가며 원점에서 가로축과 만난다.
+복소수까지 허용하면 이야기가 달라진다. 함수값이 0이 되는 점이 무한히 많고,
+그 사이에는 작지만 규칙적인 간격 변화가 있다.
+\fig{real}{실수 그래프. 주황색 점은 왼쪽부터 변곡점과 최소점이다. 변수가 음의 무한대로 갈 때 $F(x)$는 점선 $y=-1$에 아래쪽에서 접근한다.}
+\hd{세 가지 결론}
+\press{실수 영점.} $F$뿐 아니라 모든 차수의 도함수에도 실수 영점이 정확히 하나 있다.
+미분할 때마다 이 점은 왼쪽으로 옮겨 간다. 한 번에 이동하는 거리는 $e$보다 크고 $e$로 줄어든다.
+
+\press{복소 영점.} 위쪽 반평면에서 영점을 높이 순으로 세면 $k$번째 높이는
+$2\pi e(k-1/8)$보다 항상 크다. 두 값의 차이는 $0.048$보다 작고 21번째에 가장 크다.
+
+\press{간격.} 이웃한 영점의 높이 차이는 42번째와 43번째 사이에서 가장 작다.
+그 뒤로는 계속 커지면서 $2\pi e\approx17.0794684453$에 가까워진다.
+
+\hd{읽는 순서}
+2--4쪽에서는 적분과 그래프로 현상을 살펴본다. 5--7쪽은 실수 영점, 8--11쪽은 복소 영점과 점근식, 12--13쪽은 영점으로 정의한 제타 함수를 다룬다. 14--18쪽에서는 영점 사이의 간격에 관한 결론을 검증한다. 19--20쪽은 영점으로 만든 제타 함수의 실수 영점, 21쪽은 리만 제타 함수와의 연결, 22쪽은 출처와 검증 범위다.
+
+\sn{\textbf{검증 범위}\quad 해석적 증명과 컴퓨터 보조 증명을 함께 사용했다. 처음 500개 복소 영점을 급수와 적분으로 각각 검산했다. 문헌상 최초 발견 여부와 동료 심사는 별도 문제다.}
+\input{main}
+\end{document}

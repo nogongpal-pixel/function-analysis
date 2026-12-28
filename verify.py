@@ -21,6 +21,7 @@ JOBS = (
     ('real', 'extrema', 'real.csv'),
     ('audit', 'integral-check', 'check.txt'),
     ('bounds', 'tail-proof', 'bounds.txt'),
+    ('spectral', 'spectral-check', 'positive.csv'),
 )
 
 

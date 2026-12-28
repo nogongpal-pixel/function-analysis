@@ -1,0 +1,126 @@
+{
+  "schema_version": 2,
+  "claim_id": "spectral",
+  "repository": {
+    "commit": "2d71e61ea70867735bfe2bf7cbb02e1d75fc2c58",
+    "dirty": true
+  },
+  "command": [
+    "python",
+    "spectral.py",
+    "spectral-check/positive.csv"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "runner-python",
+        "version": "3.12.14"
+      },
+      {
+        "name": "Python",
+        "version": "3.12.14"
+      },
+      {
+        "name": "python-flint",
+        "version": "0.9.0"
+      },
+      {
+        "name": "FLINT",
+        "version": "3.6.0"
+      }
+    ],
+    "hardware": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "mathematics": {
+    "assertion_tested": "Opposite signs at both ends of eight disjoint windows inside the analytical isolating intervals. Check constants for uniqueness on the positive real axis.",
+    "coefficient_domain": "Arb real and complex balls, 240 bits, with explicit tail bound and propagated error of input roots.",
+    "conventions": "The kth positive-imaginary root of F has index k>=1. Powers of -z use the principal log. The spectral zeta is the pair sum over nonzero roots.",
+    "inputs": [
+      "roots/zeros.csv and windows n=1..8"
+    ],
+    "bounds": {
+      "range": "sum k<=500; remainder bounded by (256/255)^s 500^(1-s)/(s-1), s>3; n=1..8"
+    },
+    "non_claims": [
+      "The tail uses the analytical height bound in the note. The count of zeros is proved analytically. These are not zeros of the Riemann zeta function."
+    ]
+  },
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  },
+  "run": {
+    "started_at": "2026-12-28T16:36:18.402039+00:00",
+    "runtime_seconds": 0.165433,
+    "exit_status": 0,
+    "status": "completed",
+    "timeout_seconds": 3200.0,
+    "max_output_bytes": 4194304,
+    "resource_limits": {
+      "memory_bytes": null,
+      "cpu_seconds": null,
+      "max_cores": null,
+      "max_threads": 1
+    },
+    "missing_results": [],
+    "invalid_results": []
+  },
+  "execution_artifacts": [
+    "spectral.py",
+    "roots/zeros.csv"
+  ],
+  "input_artifacts": [
+    {
+      "path": "spectral.py",
+      "sha256": "8b243c733265ca96574fc4af9b3f79077b529bb947705c8b46ca83b9f762988a",
+      "sha256_after": "8b243c733265ca96574fc4af9b3f79077b529bb947705c8b46ca83b9f762988a"
+    },
+    {
+      "path": "roots/zeros.csv",
+      "sha256": "53ec7614ce7b75a64b6d7f93a13a67b94502a25c9d50bcdf811a9d68e6b0d3fd",
+      "sha256_after": "53ec7614ce7b75a64b6d7f93a13a67b94502a25c9d50bcdf811a9d68e6b0d3fd"
+    }
+  ],
+  "output_directory": "spectral-check",
+  "declared_results": [
+    "spectral-check/positive.csv"
+  ],
+  "outputs": [
+    {
+      "path": "spectral-check/stdout.txt",
+      "sha256": "7d26fc888dda793a60e2dab29864287d222f4f70f1f70a28594ec5fe2a380488",
+      "kind": "log"
+    },
+    {
+      "path": "spectral-check/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "log"
+    },
+    {
+      "path": "spectral-check/positive.csv",
+      "sha256": "07a900a43eedd769fda70a3ec7cdb0b6b8f512edf33585b6ff60196a7fba6d43",
+      "kind": "result"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": true
+    },
+    {
+      "check": "declared result files are present, distinct and regular",
+      "passed": true
+    }
+  ],
+  "result": "Run completed; mathematical assertion requires interpretation and review.",
+  "residual_risks": [
+    "Command success does not establish the mathematical interpretation.",
+    "Only listed input artifacts are pinned; external dependencies need recorded versions.",
+    "The thread cap uses conventional environment variables; a child program may ignore them."
+  ]
+}

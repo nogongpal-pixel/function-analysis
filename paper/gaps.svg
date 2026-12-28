@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 425" width="980" height="425" role="img" aria-labelledby="title desc">
+<title id="title">복소 영점 사이의 높이 차이</title>
+<desc id="desc">기준 간격보다 처음 작아지는 곳은 21번째이고 가장 작은 곳은 42번째다. 이후 간격은 다시 늘어난다.</desc>
+<rect width="980" height="425" rx="12" fill="#fafbf8"/>
+<g font-family="system-ui, sans-serif" font-size="14" fill="#456271">
+<text x="35" y="36" font-size="20" font-weight="bold" fill="#143548">복소 영점의 높이 차이</text>
+<text x="35" y="61">세로축은 기준 간격 2πe와의 차이를 백만 배로 확대한 값</text>
+<path d="M73 338.6 H935" stroke="#d8e4e3" stroke-dasharray="5 4"/>
+<text x="61" y="343.6" text-anchor="end">−80</text>
+<path d="M73 281.8 H935" stroke="#d8e4e3" stroke-dasharray="5 4"/>
+<text x="61" y="286.8" text-anchor="end">−40</text>
+<path d="M73 225.0 H935" stroke="#81999e" stroke-dasharray="5 4"/>
+<text x="61" y="230.0" text-anchor="end">0</text>
+<path d="M73 168.2 H935" stroke="#d8e4e3" stroke-dasharray="5 4"/>
+<text x="61" y="173.2" text-anchor="end">40</text>
+<path d="M73 111.4 H935" stroke="#d8e4e3" stroke-dasharray="5 4"/>
+<text x="61" y="116.4" text-anchor="end">80</text>
+<path d="M73.00 83 V365" stroke="#e3eae7"/>
+<text x="73.00" y="388" text-anchor="middle">17</text>
+<path d="M114.54 83 V365" stroke="#e3eae7"/>
+<text x="114.54" y="388" text-anchor="middle">21</text>
+<path d="M208.01 83 V365" stroke="#e3eae7"/>
+<text x="208.01" y="388" text-anchor="middle">30</text>
+<path d="M332.64 83 V365" stroke="#e3eae7"/>
+<text x="332.64" y="388" text-anchor="middle">42</text>
+<path d="M415.72 83 V365" stroke="#e3eae7"/>
+<text x="415.72" y="388" text-anchor="middle">50</text>
+<path d="M519.58 83 V365" stroke="#e3eae7"/>
+<text x="519.58" y="388" text-anchor="middle">60</text>
+<path d="M623.43 83 V365" stroke="#e3eae7"/>
+<text x="623.43" y="388" text-anchor="middle">70</text>
+<path d="M727.29 83 V365" stroke="#e3eae7"/>
+<text x="727.29" y="388" text-anchor="middle">80</text>
+<path d="M831.14 83 V365" stroke="#e3eae7"/>
+<text x="831.14" y="388" text-anchor="middle">90</text>
+<path d="M935.00 83 V365" stroke="#e3eae7"/>
+<text x="935.00" y="388" text-anchor="middle">100</text>
+<polyline points="73.00,92.18 83.39,135.47 93.77,171.10 104.16,200.59 114.54,225.12 124.93,245.59 135.31,262.74 145.70,277.14 156.08,289.26 166.47,299.46 176.86,308.06 187.24,315.30 197.63,321.39 208.01,326.50 218.40,330.78 228.78,334.34 239.17,337.29 249.55,339.71 259.94,341.67 270.33,343.24 280.71,344.47 291.10,345.40 301.48,346.07 311.87,346.53 322.25,346.78 332.64,346.87 343.02,346.81 353.41,346.62 363.80,346.32 374.18,345.93 384.57,345.45 394.95,344.90 405.34,344.28 415.72,343.61 426.11,342.89 436.49,342.14 446.88,341.35 457.27,340.53 467.65,339.68 478.04,338.82 488.42,337.94 498.81,337.04 509.19,336.14 519.58,335.23 529.96,334.31 540.35,333.39 550.73,332.46 561.12,331.54 571.51,330.62 581.89,329.69 592.28,328.78 602.66,327.86 613.05,326.95 623.43,326.05 633.82,325.15 644.20,324.26 654.59,323.38 664.98,322.50 675.36,321.63 685.75,320.77 696.13,319.92 706.52,319.08 716.90,318.25 727.29,317.42 737.67,316.61 748.06,315.80 758.45,315.01 768.83,314.22 779.22,313.44 789.60,312.67 799.99,311.92 810.37,311.17 820.76,310.43 831.14,309.70 841.53,308.98 851.92,308.26 862.30,307.56 872.69,306.87 883.07,306.18 893.46,305.50 903.84,304.84 914.23,304.18 924.61,303.53 935.00,302.89" fill="none" stroke="#00766c" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="73.00" cy="92.18" r="3.5" stroke="white" fill="#00766c"/>
+<circle cx="83.39" cy="135.47" r="3.5" stroke="white" fill="#00766c"/>
+<circle cx="93.77" cy="171.10" r="3.5" stroke="white" fill="#00766c"/>
+<circle cx="104.16" cy="200.59" r="3.5" stroke="white" fill="#00766c"/>
+<circle cx="114.54" cy="225.12" r="3.5" stroke="white" fill="#00766c"/>
+<circle cx="124.93" cy="245.59" r="3.5" stroke="white" fill="#00766c"/>
+<circle cx="135.31" cy="262.74" r="3.5" stroke="white" fill="#00766c"/>
+<circle cx="145.70" cy="277.14" r="3.5" stroke="white" fill="#00766c"/>
+<circle cx="156.08" cy="289.26" r="3.5" stroke="white" fill="#00766c"/>
+<circle cx="187.24" cy="315.30" r="3.5" stroke="white" fill="#00766c"/>
+<circle cx="228.78" cy="334.34" r="3.5" stroke="white" fill="#00766c"/>
+<circle cx="270.33" cy="343.24" r="3.5" stroke="white" fill="#00766c"/>
+<circle cx="311.87" cy="346.53" r="3.5" stroke="white" fill="#00766c"/>
+<circle cx="353.41" cy="346.62" r="3.5" stroke="white" fill="#00766c"/>
+<circle cx="394.95" cy="344.90" r="3.5" stroke="white" fill="#00766c"/>
+<circle cx="436.49" cy="342.14" r="3.5" stroke="white" fill="#00766c"/>
+<circle cx="478.04" cy="338.82" r="3.5" stroke="white" fill="#00766c"/>
+<circle cx="519.58" cy="335.23" r="3.5" stroke="white" fill="#00766c"/>
+<circle cx="561.12" cy="331.54" r="3.5" stroke="white" fill="#00766c"/>
+<circle cx="602.66" cy="327.86" r="3.5" stroke="white" fill="#00766c"/>
+<circle cx="644.20" cy="324.26" r="3.5" stroke="white" fill="#00766c"/>
+<circle cx="685.75" cy="320.77" r="3.5" stroke="white" fill="#00766c"/>
+<circle cx="727.29" cy="317.42" r="3.5" stroke="white" fill="#00766c"/>
+<circle cx="768.83" cy="314.22" r="3.5" stroke="white" fill="#00766c"/>
+<circle cx="810.37" cy="311.17" r="3.5" stroke="white" fill="#00766c"/>
+<circle cx="851.92" cy="308.26" r="3.5" stroke="white" fill="#00766c"/>
+<circle cx="893.46" cy="305.50" r="3.5" stroke="white" fill="#00766c"/>
+<circle cx="935.00" cy="302.89" r="3.5" stroke="white" fill="#00766c"/>
+<path d="M114.54 225.12 l37 -51 h12" fill="none" stroke="#a6401d" stroke-width="1.4"/>
+<circle cx="114.54" cy="225.12" r="6.5" fill="#ad401c" stroke="white" stroke-width="2"/>
+<text x="170.54" y="179.12" fill="#a6401d" font-weight="bold" font-size="16">21번째부터 기준 간격 미만</text>
+<path d="M332.64 346.87 l37 -51 h12" fill="none" stroke="#a6401d" stroke-width="1.4"/>
+<circle cx="332.64" cy="346.87" r="6.5" fill="#ad401c" stroke="white" stroke-width="2"/>
+<text x="388.64" y="300.87" fill="#a6401d" font-weight="bold" font-size="16">42번째에서 최소</text>
+<text x="935" y="410" text-anchor="end">간격 번호 k</text></g></svg>

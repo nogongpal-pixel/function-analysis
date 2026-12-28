@@ -1,0 +1,41 @@
+{
+  "model_id": "GPT-6 (exact ID unavailable)",
+  "claim_id": "spectral",
+  "mathematics": {
+    "assertion_tested": "Opposite signs at both ends of eight disjoint windows inside the analytical isolating intervals. Check constants for uniqueness on the positive real axis.",
+    "coefficient_domain": "Arb real and complex balls, 240 bits, with explicit tail bound and propagated error of input roots.",
+    "conventions": "The kth positive-imaginary root of F has index k>=1. Powers of -z use the principal log. The spectral zeta is the pair sum over nonzero roots.",
+    "inputs": [
+      "roots/zeros.csv and windows n=1..8"
+    ],
+    "bounds": {
+      "range": "sum k<=500; remainder bounded by (256/255)^s 500^(1-s)/(s-1), s>3; n=1..8"
+    },
+    "non_claims": [
+      "The tail uses the analytical height bound in the note. The count of zeros is proved analytically. These are not zeros of the Riemann zeta function."
+    ]
+  },
+  "software": [
+    {
+      "name": "Python",
+      "version": "3.12.14"
+    },
+    {
+      "name": "python-flint",
+      "version": "0.9.0"
+    },
+    {
+      "name": "FLINT",
+      "version": "3.6.0"
+    }
+  ],
+  "execution_artifacts": [
+    "spectral.py",
+    "roots/zeros.csv"
+  ],
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  }
+}
