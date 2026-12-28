@@ -51,6 +51,13 @@
 \newcommand{\smallbody}{\fontsize{10.95}{13.92}\selectfont}
 \newcommand{\rowhead}{\rowcolor{mist}}
 \AtBeginDocument{\abovedisplayskip=6pt\belowdisplayskip=6pt\abovedisplayshortskip=4pt\belowdisplayshortskip=4pt}
+% Stable document identifier from the inputs, independent of the checkout path.
+\edef\studyid{\mdfivesum{%
+  \mdfivesum file{research.tex}\mdfivesum file{main.tex}%
+  \mdfivesum file{fig/real.pdf}\mdfivesum file{fig/saddle.pdf}%
+  \mdfivesum file{fig/steps.pdf}\mdfivesum file{fig/complex.pdf}%
+  \mdfivesum file{fig/delta.pdf}\mdfivesum file{fig/gaps.pdf}}}
+\AtBeginDocument{\special{pdf:trailerid [<\studyid><\studyid>]}}
 \begin{document}\color{ink}\raggedbottom
 \pdfbookmark[0]{주요 결과}{top}
 {\sffamily\bfseries\color{sea}\small 특수함수 \quad / \quad 실수에서 복소평면까지}\par
