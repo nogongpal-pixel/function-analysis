@@ -1,0 +1,8 @@
+# Keep the archived numerical data and validation hashes byte-for-byte stable.
+* text=auto eol=lf
+*.csv -text
+*.pdf binary
+/roots/*.txt -text
+/extrema/*.txt -text
+/integral-check/*.txt -text
+/tail-proof/*.txt -text
